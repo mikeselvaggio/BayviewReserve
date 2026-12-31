@@ -146,6 +146,9 @@ section{padding:clamp(64px,8vw,104px) 0}
 #plan .kicker{color:var(--gold)}
 .plan{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;align-items:start}
 @media (max-width:980px){.plan{grid-template-columns:1fr}}
+/* wide screens: the lot card starts level with the map, and ends level with it when there is room */
+@media (min-width:981px){.plan{row-gap:0}.plan>div{display:contents}.plan .legend{grid-column:1/-1}.plan .map{grid-column:1}.plan .card{grid-column:2;grid-row:2;position:static}.plan .note{grid-column:1}}
+@media (min-width:1120px){.plan .card{align-self:stretch;position:static;grid-template-rows:auto auto 1fr}.plan .card .btn{align-self:end}.plan .card:has(.total){grid-template-rows:none;align-content:space-between}}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#eef1ee;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;border-radius:2px}
 .chip[aria-pressed="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
