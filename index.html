@@ -435,7 +435,17 @@ footer .hl{width:180px;margin-top:18px}
 #land{scroll-margin-top:36px}
 .hero .kicker{text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .card2 video{display:block;width:100%;aspect-ratio:16/9;background:var(--night);object-fit:cover}
-#land .qd .maplink{display:block;margin-top:22px;border:1px solid var(--line)}
+/* The Land: heading on top, video and map side by side at the same height, facts in one row below */
+#land .qd{display:block}
+#land .head .sub{max-width:76ch}
+#land .media{display:grid;grid-template-columns:minmax(0,1.7778fr) minmax(0,1.4354fr);gap:24px}
+#land .media video{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;background:var(--night)}
+#land .maplink{display:block;overflow:hidden;aspect-ratio:1500/1045}
+#land .maplink img{display:block;width:100%;height:100%;object-fit:cover}
+#land .stats4{margin-top:24px;background:var(--navy)}
+#land .stats4 div{align-content:start}
+#land .row{margin-top:24px}
+@media (max-width:760px){#land .media{grid-template-columns:1fr;gap:16px}#land .stats4{margin-top:16px}}
 .lotline{fill:#fbfaf5;stroke:#15202b;stroke-width:3}
 .ac{font:600 22px var(--body);fill:#15202b;text-anchor:middle}
 .dim{font:500 17px var(--body);fill:#5f666e;text-anchor:middle}
@@ -529,19 +539,20 @@ footer .hl{width:180px;margin-top:18px}
 
 <section id="land">
   <div class="wrap qd">
-    <div class="card2">
-      <video controls playsinline preload="none" poster="img/video-poster.jpg" aria-label="Aerial video of the Bayview Reserve homesites and surrounding woodland"><source src="video/bayview-reserve.mp4" type="video/mp4"></video>
-      <div class="stats4"><div><b>693</b><span>Protected acres</span></div><div><b>4</b><span>Homesites</span></div><div><b>1.40</b><span>Largest, in acres</span></div><div><b>1.2 mi</b><span>To Route 13</span></div></div>
-    </div>
-    <div class="txt">
+    <div class="head">
       <span class="kicker">The Land</span>
-      <h2 style="margin-top:12px">Protected land next door</h2>
-      <p class="sub" style="margin-top:8px">Bayview Reserve adjoins 693 acres owned by Delaware Wild Lands, to the north and east of the homesites. The four homesites are cleared and now being shown.</p>
+      <h2>Protected land next door</h2>
+      <div class="rule"></div>
+      <p class="sub">Bayview Reserve adjoins 693 acres owned by Delaware Wild Lands, to the north and east of the homesites. The four homesites are cleared and now being shown.</p>
+    </div>
+    <div class="media">
+      <video controls playsinline preload="none" poster="img/video-poster.jpg" aria-label="Aerial video of the Bayview Reserve homesites and surrounding woodland"><source src="video/bayview-reserve.mp4" type="video/mp4"></video>
       <a class="maplink" href="Bayview-Reserve-693-Acre-Map.pdf" target="_blank" rel="noopener"><img src="img/map-693.jpg" alt="Map showing Bayview Reserve on Bayview Road beside 693 acres of Delaware Wild Lands property" loading="lazy"></a>
-      <div class="row">
-        <a class="btn btn-navy" href="Bayview-Reserve-693-Acre-Map.pdf" target="_blank" rel="noopener">View the Map (PDF)</a>
-        <a class="btn" href="#plan" style="border-color:var(--line);color:var(--navy)">See the Homesites</a>
-      </div>
+    </div>
+    <div class="stats4"><div><b>693</b><span>Protected acres</span></div><div><b>4</b><span>Homesites</span></div><div><b>1.40</b><span>Largest, in acres</span></div><div><b>1.2 mi</b><span>To Route 13</span></div></div>
+    <div class="row">
+      <a class="btn btn-navy" href="Bayview-Reserve-693-Acre-Map.pdf" target="_blank" rel="noopener">View the Map (PDF)</a>
+      <a class="btn" href="#plan" style="border-color:var(--line);color:var(--navy)">See the Homesites</a>
     </div>
   </div>
   <div class="wrap">
