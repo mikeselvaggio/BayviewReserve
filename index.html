@@ -455,6 +455,31 @@ footer .hl{width:180px;margin-top:18px}
 .wild2{font:600 18px var(--body);fill:#33513d;text-anchor:middle}
 .map svg#spots{position:relative;display:block;height:auto}
 @media(max-width:760px){.ac{font-size:30px}.dim{display:none}.road text{font-size:26px}.wild2{font-size:26px}.wild{font-size:44px}}
+/* opening screen: the open space next door, slow camera drift, soaring birds, changing lines */
+.open{overflow:hidden}
+.open .view{position:absolute;inset:84px 0 0;overflow:hidden}
+.open .view img{width:100%;height:100%;object-fit:cover;object-position:60% 0;transform-origin:65% 25%;animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.09)}}
+.open::after{background:radial-gradient(ellipse 78% 74% at 12% 88%,rgba(12,18,26,.74) 0%,rgba(12,18,26,.5) 42%,rgba(12,18,26,0) 100%)}
+.open .sky{position:absolute;inset:84px 0 0;z-index:1;overflow:hidden;pointer-events:none}
+.bird{position:absolute;left:0;fill:#66747f;overflow:visible;will-change:transform}
+.b1{width:clamp(20px,2vw,32px);opacity:.75;top:13%;animation:fly1 38s linear infinite;animation-delay:-16s}
+.b2{width:clamp(15px,1.45vw,23px);opacity:.65;top:8%;animation:fly2 52s linear infinite;animation-delay:-20s}
+.b3{width:clamp(11px,1vw,16px);top:18%;opacity:.55;animation:fly1 64s linear infinite;animation-delay:-38s}
+@keyframes fly1{0%{transform:translate(-14vw,30px) rotate(-5deg)}30%{transform:translate(25vw,-6px) rotate(-3deg)}55%{transform:translate(56vw,16px) rotate(5deg)}80%{transform:translate(87vw,2px) rotate(-4deg)}100%{transform:translate(112vw,-22px) rotate(-6deg)}}
+@keyframes fly2{0%{transform:translate(112vw,0) scaleX(-1) rotate(-4deg)}35%{transform:translate(70vw,22px) scaleX(-1) rotate(4deg)}65%{transform:translate(36vw,4px) scaleX(-1) rotate(-5deg)}100%{transform:translate(-12vw,16px) scaleX(-1) rotate(2deg)}}
+.open .wrap{z-index:2;gap:clamp(12px,2.2vh,22px)}
+.open h1{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.1;font-weight:600;text-shadow:0 1px 14px rgba(12,18,26,.6)}
+.open h1 .kicker{display:block;font-family:var(--body);margin-bottom:8px;line-height:1.4;color:#fff;text-shadow:0 1px 10px rgba(12,18,26,.75)}
+.open .lines{display:grid}
+.open .lines p{grid-area:1/1;align-self:end;font-family:var(--display);font-weight:600;color:#fff;font-size:clamp(2.6rem,5.9vw,5.4rem);line-height:1.02;max-width:13.5em;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.35);opacity:0;animation:line 18s infinite both}
+.open .lines p.long{font-size:clamp(2.1rem,5.1vw,4.7rem);max-width:15em}
+.open .lines p:nth-child(2){animation-delay:6s}
+.open .lines p:nth-child(3){animation-delay:12s}
+@keyframes line{0%{opacity:0;transform:translateX(70px)}5%,30%{opacity:1;transform:none}34%,100%{opacity:0;transform:translateX(-50px)}}
+.open .from{font-size:1rem;color:#fff}
+@media (max-width:760px){.open .wrap{padding-top:210px}.b1{top:8%}.b2{top:4%}.b3{top:14%}.open::after{background:linear-gradient(0deg,rgba(12,18,26,.72) 0%,rgba(12,18,26,.45) 55%,rgba(12,18,26,0) 82%)}}
+@media (prefers-reduced-motion:reduce){.open .view img,.bird{animation:none}.open .lines p{animation:none}.open .lines p:first-child{opacity:1}.b1{transform:translate(58vw,0)}.b2{transform:translate(76vw,0)}.b3{transform:translate(45vw,0)}}
 </style>
 </head>
 <body>
@@ -472,7 +497,7 @@ footer .hl{width:180px;margin-top:18px}
   </symbol>
 </svg>
 
-<header class="nav" id="nav">
+<header class="nav solid" id="nav">
   <div class="wrap">
     <a class="hl-logo" href="#top" aria-label="Hellings Builders, Bayview Reserve home">
       <img class="on-dark hl-dark" src="img/hellings-light.png" alt="Hellings Builders, Building a Higher Standard">
@@ -513,29 +538,29 @@ footer .hl{width:180px;margin-top:18px}
 
 <main id="top">
 <div class="first">
-<section class="hero" style="padding:0">
-  <img src="img/hero.jpg" alt="White and stone Hellings home at dusk with a wide front lawn" fetchpriority="high">
+<section class="hero open" style="padding:0">
+  <div class="view"><img src="open-space.jpg" alt="Aerial view over autumn woods and fields beside Bayview Reserve, with open sky to the horizon" fetchpriority="high"></div>
+  <div class="sky"><svg class="bird b1" viewBox="-54 -30 108 60" aria-hidden="true"><path d="M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z"><animate attributeName="d" dur="7s" repeatCount="indefinite" keyTimes="0;.55;.6;.66;.72;.78;.84;.92;1" values="M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -18 21 -15Q36 -14 50 -20Q38 -11.5 25 -6Q11 1.5 0 5ZM0 -3Q-10 -18 -21 -15Q-36 -14 -50 -20Q-38 -11.5 -25 -6Q-11 1.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -18 21 -15Q36 -14 50 -20Q38 -11.5 25 -6Q11 1.5 0 5ZM0 -3Q-10 -18 -21 -15Q-36 -14 -50 -20Q-38 -11.5 -25 -6Q-11 1.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z"/></path><path d="M-15 3L-5 -2Q3 -5 11 -2L15 0L10 2Q3 6 -5 4L-15 6Z"/></svg><svg class="bird b2" viewBox="-54 -30 108 60" aria-hidden="true"><path d="M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z"><animate attributeName="d" dur="9s" repeatCount="indefinite" keyTimes="0;.55;.6;.66;.72;.78;.84;.92;1" values="M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -18 21 -15Q36 -14 50 -20Q38 -11.5 25 -6Q11 1.5 0 5ZM0 -3Q-10 -18 -21 -15Q-36 -14 -50 -20Q-38 -11.5 -25 -6Q-11 1.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -18 21 -15Q36 -14 50 -20Q38 -11.5 25 -6Q11 1.5 0 5ZM0 -3Q-10 -18 -21 -15Q-36 -14 -50 -20Q-38 -11.5 -25 -6Q-11 1.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z"/></path><path d="M-15 3L-5 -2Q3 -5 11 -2L15 0L10 2Q3 6 -5 4L-15 6Z"/></svg><svg class="bird b3" viewBox="-54 -30 108 60" aria-hidden="true"><path d="M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z"><animate attributeName="d" dur="8s" repeatCount="indefinite" keyTimes="0;.55;.6;.66;.72;.78;.84;.92;1" values="M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -18 21 -15Q36 -14 50 -20Q38 -11.5 25 -6Q11 1.5 0 5ZM0 -3Q-10 -18 -21 -15Q-36 -14 -50 -20Q-38 -11.5 -25 -6Q-11 1.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -18 21 -15Q36 -14 50 -20Q38 -11.5 25 -6Q11 1.5 0 5ZM0 -3Q-10 -18 -21 -15Q-36 -14 -50 -20Q-38 -11.5 -25 -6Q-11 1.5 0 5Z;M0 -3Q10 -5 21 -2Q36 -1 50 15Q38 12.5 25 7Q11 8.0 0 5ZM0 -3Q-10 -5 -21 -2Q-36 -1 -50 15Q-38 12.5 -25 7Q-11 8.0 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z;M0 -3Q10 -12 21 -9Q36 -8 50 1Q38 2.0 25 0Q11 4.5 0 5ZM0 -3Q-10 -12 -21 -9Q-36 -8 -50 1Q-38 2.0 -25 0Q-11 4.5 0 5Z"/></path><path d="M-15 3L-5 -2Q3 -5 11 -2L15 0L10 2Q3 6 -5 4L-15 6Z"/></svg></div>
   <div class="wrap">
-    <a class="qd-link" href="#land">Beside 693 acres of protected land →</a>
-    <span class="kicker">911 Bayview Road, Delaware · 1.2 miles to Route 13</span>
-    <h1>Bayview Reserve</h1>
-    <p>Just four custom homes by Hellings Builders, each on its own homesite of 1.10 to 1.40 acres.</p>
+    <h1><span class="kicker">911 Bayview Road, Delaware</span>Bayview Reserve</h1>
+    <div class="lines">
+      <p>Adjacent to 693 acres of protected land.</p>
+      <p>Woods, fields and wide-open sky.</p>
+      <p class="long">A limited offering of only 4 groundbreaking opportunities.</p>
+    </div>
     <div class="row">
-      <a class="btn btn-gold" href="#homes">Explore the Homes</a>
-      <a class="btn btn-ghost" href="#plan">Choose a Homesite</a>
+      <a class="btn btn-gold" href="#land">See the Open Space</a>
+      <a class="btn btn-ghost" href="#homes">Explore the Homes</a>
     </div>
-    <div class="meta">
-      <div class="price"><small>Priced from</small>$1,299,000</div>
-      <div class="by">A Hellings Builders community</div>
-    </div>
+    <p class="from">Homes by Hellings Builders from $1,299,000</p>
   </div>
 </section>
 
 <div class="facts">
   <div class="wrap">
+    <div class="fact"><b>693</b><span>Adjacent protected acres</span></div>
     <div class="fact"><b>4</b><span>Luxury homes</span></div>
     <div class="fact"><b>1.1–1.4</b><span>Acre homesites</span></div>
-    <div class="fact"><b>693</b><span>Protected acres next door</span></div>
     <div class="fact"><b>Since 1998</b><span>Hellings Builders</span></div>
   </div>
 </div>
@@ -993,7 +1018,7 @@ bur.onclick=()=>setMenu(true);document.getElementById("close").onclick=()=>setMe
 ov.querySelectorAll(".left a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
 addEventListener("keydown",e=>{if(e.key==="Escape"&&ov.classList.contains("open"))setMenu(false);});
 /* nav + form */
-const nav=document.getElementById("nav");const onS=()=>nav.classList.toggle("solid",scrollY>60);addEventListener("scroll",onS,{passive:true});onS();
+const nav=document.getElementById("nav");
 var MAILTO="Mike@YourDeHome.com";
 function mailLot(n,extra){return "mailto:Mike@YourDeHome.com?subject="+encodeURIComponent("Bayview Reserve – Lot "+n)+"&body="+encodeURIComponent("Hi Mike,\n\nI'm interested in Lot "+n+(extra?" "+extra:"")+". Please send me more information.\n\nName:\nPhone:\n")}
 document.getElementById("copyMail").onclick=async e=>{try{await navigator.clipboard.writeText(MAILTO);e.target.textContent="Copied";}catch(err){e.target.textContent="Select & copy";}setTimeout(()=>e.target.textContent="Copy",2000);};
